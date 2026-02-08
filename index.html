@@ -1,0 +1,4693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知心</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 50%, #fff0f5 100%);
+            color: #333;
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ff7e67;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 2px 4px rgba(255, 126, 103, 0.2);
+            position: relative;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #ff7e67, #ff5252);
+            border-radius: 2px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a6bdf 0%, #3a5bcf 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(74, 107, 223, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .user-avatar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+        
+        .user-avatar:hover::before {
+            animation: shine 0.6s ease-in-out;
+        }
+        
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+        
+        .user-details {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .user-name {
+            font-weight: 500;
+            font-size: 16px;
+        }
+        
+        .user-role {
+            background: linear-gradient(135deg, #4a6bdf 0%, #3a5bcf 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 4px;
+            box-shadow: 0 2px 8px rgba(74, 107, 223, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .user-role::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .user-role:hover::before {
+            left: 100%;
+        }
+        
+        .user-role.student {
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+            box-shadow: 0 2px 8px rgba(25, 118, 210, 0.2);
+        }
+        
+        .user-role.parent {
+            background: linear-gradient(135deg, #388e3c 0%, #2e7d32 100%);
+            box-shadow: 0 2px 8px rgba(56, 142, 60, 0.2);
+        }
+        
+        .user-role.teacher {
+            background: linear-gradient(135deg, #f57c00 0%, #ef6c00 100%);
+            box-shadow: 0 2px 8px rgba(245, 124, 0, 0.2);
+        }
+        
+        .logout-btn {
+            background: #f0f2f5;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .logout-btn:hover {
+            background: #e1e5eb;
+        }
+        
+        .profile-btn {
+            background: linear-gradient(135deg, #ff7e67 0%, #ff5252 100%);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .profile-btn:hover::before {
+            left: 100%;
+        }
+        
+        .profile-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 82, 82, 0.3);
+        }
+        
+        main {
+            padding: 30px 0;
+        }
+        
+        /* 登录/注册模态框 */
+        .auth-modal {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .auth-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .auth-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            color: #666;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .auth-close-btn:hover {
+            background: #f5f5f5;
+            color: #333;
+            transform: scale(1.1);
+        }
+        
+        .auth-container {
+            background: white;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .auth-modal.active .auth-container {
+            transform: translateY(0);
+        }
+        
+        .auth-tabs {
+            display: flex;
+            background: #f8f9fa;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .auth-tab.active {
+            color: #4a6bdf;
+            background: white;
+        }
+        
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #4a6bdf;
+        }
+        
+        .auth-content {
+            padding: 30px;
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #f0f2f5;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #4a6bdf;
+            box-shadow: 0 0 0 3px rgba(74, 107, 223, 0.1);
+        }
+        
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #ff7e67 0%, #ff5252 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 82, 82, 0.3);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(255, 82, 82, 0.2);
+        }
+        
+        .btn-secondary {
+            background: #f0f2f5;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #e1e5eb;
+        }
+        
+        /* 身份选择模态框 */
+        .role-modal {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .role-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .role-container {
+            background: white;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .role-modal.active .role-container {
+            transform: translateY(0);
+        }
+        
+        .role-header {
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #4a6bdf 0%, #3a5bcf 100%);
+            color: white;
+        }
+        
+        .role-header h2 {
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        
+        .role-content {
+            padding: 30px;
+        }
+        
+        .role-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .role-option {
+            padding: 20px;
+            border: 2px solid #f0f2f5;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .role-option:hover {
+            border-color: #4a6bdf;
+            background: #f8f9ff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(74, 107, 223, 0.1);
+        }
+        
+        .role-option.selected {
+            border-color: #4a6bdf;
+            background: #f8f9ff;
+            box-shadow: 0 5px 15px rgba(74, 107, 223, 0.1);
+        }
+        
+        .role-option i {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #4a6bdf;
+        }
+        
+        .role-option .role-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .role-option .role-desc {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .school-input {
+            margin-bottom: 25px;
+            display: none;
+        }
+        
+        .school-input.active {
+            display: block;
+        }
+        
+        .school-input label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .school-input input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #f0f2f5;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .school-input input:focus {
+            outline: none;
+            border-color: #4a6bdf;
+            box-shadow: 0 0 0 3px rgba(74, 107, 223, 0.1);
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* 首页样式 */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .page-title i {
+            color: #4a6bdf;
+        }
+        
+        .ask-question-btn {
+            background: #4a6bdf;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ask-question-btn:hover {
+            background: #3a5bcf;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 107, 223, 0.3);
+        }
+        
+        /* 游客提示样式 */
+        .guest-notice {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(255, 126, 103, 0.1);
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .notice-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        
+        .notice-icon {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(255, 154, 158, 0.3);
+        }
+        
+        .notice-text {
+            flex: 1;
+        }
+        
+        .notice-text h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .notice-text p {
+            margin: 0 0 10px 0;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .notice-text button {
+            margin-top: 15px;
+        }
+        
+        /* 游客回答提示样式 */
+        .guest-answer-notice {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 4px 20px rgba(255, 126, 103, 0.1);
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .guest-answer-notice .notice-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        
+        .guest-answer-notice .notice-icon {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(255, 154, 158, 0.3);
+        }
+        
+        .guest-answer-notice .notice-text {
+            flex: 1;
+        }
+        
+        .guest-answer-notice .notice-text h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .guest-answer-notice .notice-text p {
+            margin: 0 0 15px 0;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .questions-container {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeInUp 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.8s;
+        }
+        
+        .question-card:hover::before {
+            left: 100%;
+        }
+        
+        .question-card:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            transform: translateY(-8px) scale(1.02);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .question-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .question-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #666;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+        
+        .question-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .author-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a6bdf 0%, #3a5bcf 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 12px;
+            box-shadow: 0 2px 6px rgba(74, 107, 223, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .author-avatar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+        
+        .author-avatar:hover::before {
+            animation: shine 0.6s ease-in-out;
+        }
+        
+        .author-avatar:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(74, 107, 223, 0.3);
+        }
+        
+        .author-details {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .author-name {
+            font-weight: 500;
+        }
+        
+        .author-role {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .author-role::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .author-role:hover::before {
+            left: 100%;
+        }
+        
+        .author-role.student {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            color: #1565c0;
+            box-shadow: 0 2px 4px rgba(25, 118, 210, 0.15);
+        }
+        
+        .author-role.student::after {
+            content: '\f007';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            margin-left: 2px;
+        }
+        
+        .author-role.parent {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            color: #2e7d32;
+            box-shadow: 0 2px 4px rgba(56, 142, 60, 0.15);
+        }
+        
+        .author-role.parent::after {
+            content: '\f0c0';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            margin-left: 2px;
+        }
+        
+        .author-role.teacher {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            color: #e65100;
+            box-shadow: 0 2px 4px rgba(230, 81, 0, 0.15);
+        }
+        
+        .author-role.teacher::after {
+            content: '\f508';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            margin-left: 2px;
+        }
+        
+
+        
+        .school-tag {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            color: #1565c0;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+            margin-top: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 6px rgba(25, 118, 210, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .school-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .school-tag:hover::before {
+            left: 100%;
+        }
+        
+        .school-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(25, 118, 210, 0.2);
+        }
+        
+        .school-tag i {
+            font-size: 10px;
+        }
+        
+        .question-stats {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .question-category {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .question-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .question-category:hover::before {
+            left: 100%;
+        }
+        
+        .question-category:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question-category.study {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            color: #1565c0;
+            box-shadow: 0 2px 4px rgba(25, 118, 210, 0.15);
+        }
+        
+        .question-category.admission {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            color: #2e7d32;
+            box-shadow: 0 2px 4px rgba(56, 142, 60, 0.15);
+        }
+        
+        .question-category.life {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            color: #ef6c00;
+            box-shadow: 0 2px 4px rgba(245, 124, 0, 0.15);
+        }
+        
+        .question-category.career {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            color: #6a1b9a;
+            box-shadow: 0 2px 4px rgba(123, 31, 162, 0.15);
+        }
+        
+        .question-category.education {
+            background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%);
+            color: #00695c;
+            box-shadow: 0 2px 4px rgba(0, 121, 107, 0.15);
+        }
+        
+        /* 问题详情页样式 */
+        .question-detail {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .detail-header {
+            margin-bottom: 20px;
+        }
+        
+        .detail-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .detail-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #666;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+        
+        .detail-content {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #333;
+        }
+        
+        .answers-section {
+            margin-top: 40px;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .answers-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .answers-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .sort-options {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .sort-btn {
+            background: #f0f2f5;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sort-btn.active {
+            background: #4a6bdf;
+            color: white;
+        }
+        
+        .answer-card {
+            background: #f9fafc;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.5s ease;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .answer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.8s;
+        }
+        
+        .answer-card:hover::before {
+            left: 100%;
+        }
+        
+        .answer-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transform: translateY(-4px) scale(1.01);
+        }
+        
+        .answer-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .answer-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .answer-content {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #333;
+        }
+        
+        .answer-form {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .answer-form h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #f0f2f5;
+            border-radius: 10px;
+            font-size: 16px;
+            min-height: 150px;
+            resize: vertical;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4a6bdf;
+            box-shadow: 0 0 0 3px rgba(74, 107, 223, 0.1);
+        }
+        
+        /* 发布问题页样式 */
+        .question-form {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .question-form h2 {
+            margin-bottom: 15px;
+            font-size: 24px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .question-description {
+            margin-bottom: 25px;
+            color: #666;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .category-select {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+        }
+        
+        .category-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #f0f2f5;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-option:hover {
+            border-color: #4a6bdf;
+            background: #f8f9ff;
+        }
+        
+        .category-option.selected {
+            border-color: #ff7e67;
+            background: #fff5f5;
+        }
+        
+        .category-option.recommended {
+            position: relative;
+            border-color: #ff9a9e;
+            background: #fff0f5;
+        }
+        
+        .category-option.recommended:hover {
+            border-color: #ff7e67;
+            background: #ffe8e8;
+        }
+        
+        .recommended-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: linear-gradient(135deg, #ff7e67 0%, #ff5252 100%);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+        
+        .category-option input[type="radio"] {
+            display: none;
+        }
+        
+        .category-option label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .category-option label i {
+            margin-right: 8px;
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .category-option.recommended label i {
+            color: #ff7e67;
+        }
+        
+        /* 浮动操作按钮 */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff7e67 0%, #ff5252 100%);
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255, 82, 82, 0.3);
+            transition: all 0.3s ease;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .fab::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.2) 50%,
+                transparent 70%
+            );
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+        
+        .fab:hover::before {
+            animation: shine 0.6s ease-in-out;
+        }
+        
+        .fab:hover {
+            transform: scale(1.15) rotate(90deg);
+            box-shadow: 0 8px 30px rgba(255, 82, 82, 0.4);
+        }
+        
+        .fab:active {
+            transform: scale(1.05) rotate(90deg);
+            box-shadow: 0 4px 15px rgba(255, 82, 82, 0.3);
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .detail-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .answers-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .category-select {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            
+            .role-selection {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .profile-sidebar {
+                width: 100%;
+            }
+            
+            .profile-menu {
+                display: flex;
+                overflow-x: auto;
+                padding: 15px;
+                gap: 10px;
+            }
+            
+            .menu-item {
+                flex-shrink: 0;
+                margin-bottom: 0;
+                margin-right: 10px;
+            }
+            
+            .fab {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .auth-container, .role-container {
+                padding: 20px;
+            }
+            
+            .question-card, .question-detail, .answer-form, .question-form {
+                padding: 20px;
+            }
+            
+            .detail-title {
+                font-size: 20px;
+            }
+            
+            .page-title {
+                font-size: 24px;
+            }
+            
+            .question-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+        
+        /* 个人中心样式 */
+        .profile-container {
+            display: flex;
+            gap: 30px;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .profile-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+        
+        .profile-user-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-user-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.8s;
+        }
+        
+        .profile-user-card:hover::before {
+            left: 100%;
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff7e67 0%, #ff5252 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 32px;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 15px rgba(255, 82, 82, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-avatar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+        
+        .profile-avatar:hover::before {
+            animation: shine 0.6s ease-in-out;
+        }
+        
+        .profile-user-info {
+            margin-bottom: 10px;
+        }
+        
+        .profile-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .profile-role {
+            background: linear-gradient(135deg, #ff7e67 0%, #ff5252 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(255, 82, 82, 0.2);
+        }
+        
+        .profile-role.student {
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+            box-shadow: 0 2px 8px rgba(25, 118, 210, 0.2);
+        }
+        
+        .profile-role.parent {
+            background: linear-gradient(135deg, #388e3c 0%, #2e7d32 100%);
+            box-shadow: 0 2px 8px rgba(56, 142, 60, 0.2);
+        }
+        
+        .profile-role.teacher {
+            background: linear-gradient(135deg, #f57c00 0%, #ef6c00 100%);
+            box-shadow: 0 2px 8px rgba(245, 124, 0, 0.2);
+        }
+        
+        .profile-school {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            color: #1565c0;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 6px rgba(25, 118, 210, 0.15);
+        }
+        
+        .profile-menu {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(74, 107, 223, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .menu-item:hover::before {
+            left: 100%;
+        }
+        
+        .menu-item:hover {
+            background: #f8f9ff;
+            transform: translateX(5px);
+        }
+        
+        .menu-item.active {
+            background: linear-gradient(135deg, #ff7e67 0%, #ff5252 100%);
+            color: white;
+            box-shadow: 0 2px 10px rgba(255, 82, 82, 0.2);
+        }
+        
+        .menu-item i {
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .profile-content {
+            flex: 1;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            min-height: 500px;
+        }
+        
+        .content-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+        
+        .content-header h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .content-header h2 i {
+            color: #ff7e67;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .profile-form {
+            max-width: 600px;
+        }
+        
+        .role-display {
+            background: linear-gradient(135deg, #ff7e67 0%, #ff5252 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .role-display.student {
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+        }
+        
+        .role-display.parent {
+            background: linear-gradient(135deg, #388e3c 0%, #2e7d32 100%);
+        }
+        
+        .role-display.teacher {
+            background: linear-gradient(135deg, #f57c00 0%, #ef6c00 100%);
+        }
+        
+        .register-time {
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            color: #666;
+        }
+        
+        .my-questions-container, .my-answers-container {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .my-question-card, .my-answer-card {
+            background: #f9fafc;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .my-question-card::before, .my-answer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.8s;
+        }
+        
+        .my-question-card:hover::before, .my-answer-card:hover::before {
+            left: 100%;
+        }
+        
+        .my-question-card:hover, .my-answer-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .my-question-title, .my-answer-content {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .my-question-meta, .my-answer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .my-question-stats, .my-answer-stats {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .settings-form {
+            max-width: 600px;
+        }
+        
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f2f5;
+        }
+        
+        .setting-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        
+        .setting-label i {
+            color: #ff7e67;
+            font-size: 18px;
+            width: 20px;
+        }
+        
+        .setting-control {
+            display: flex;
+            align-items: center;
+        }
+        
+        .setting-control select {
+            padding: 8px 12px;
+            border: 2px solid #f0f2f5;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        .setting-control select:focus {
+            outline: none;
+            border-color: #ff7e67;
+        }
+        
+        /* 开关样式 */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 26px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+        
+        /* 危险区域样式 */
+        .danger-zone {
+            border-top: 1px solid #ffebee;
+            margin-top: 20px;
+            padding-top: 20px;
+        }
+        
+        .danger-zone .setting-label {
+            color: #f44336;
+            font-weight: 600;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff7e67 0%, #ff5252 100%);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 82, 82, 0.3);
+        }
+        
+        /* 收藏样式 */
+        .favorites-container {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .favorite-item {
+            background: #f9fafc;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .favorite-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.8s;
+        }
+        
+        .favorite-item:hover::before {
+            left: 100%;
+        }
+        
+        .favorite-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .favorite-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .favorite-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .favorite-type {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* 笔记样式 */
+        .notes-container {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .note-item {
+            background: #f9fafc;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .note-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.8s;
+        }
+        
+        .note-item:hover::before {
+            left: 100%;
+        }
+        
+        .note-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .note-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .note-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .note-date {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .note-content {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .note-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .note-tag {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* 日历样式 */
+        .calendar-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 600;
+            color: #666;
+            padding: 10px 0;
+        }
+        
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .calendar-day:hover {
+            background: #f5f5f5;
+        }
+        
+        .calendar-day.today {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .calendar-day.has-plan {
+            background: #fff0f5;
+            border: 1px solid #ff9a9e;
+        }
+        
+        .plan-list {
+            margin-top: 20px;
+        }
+        
+        .plan-item {
+            background: #f9fafc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #ff7e67;
+        }
+        
+        .plan-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .plan-time {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            color: #ff7e67;
+        }
+        
+        /* 忘记密码样式 */
+        .forgot-password {
+            text-align: right;
+            margin-top: 15px;
+        }
+        
+        .forgot-password a {
+            color: #ff7e67;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        
+        .forgot-password a:hover {
+            color: #ff5252;
+            text-decoration: underline;
+        }
+        
+        .forgot-password-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .forgot-password-steps {
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .step {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .step.active {
+            display: block;
+        }
+        
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 15px rgba(255, 154, 158, 0.3);
+        }
+        
+        .step-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .step-description {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .step-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .indicator {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator.active {
+            background: linear-gradient(135deg, #ff7e67 0%, #ff5252 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(255, 82, 82, 0.3);
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录/注册模态框 -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-container">
+            <button class="auth-close-btn" id="authCloseBtn">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">登录</div>
+                <div class="auth-tab" data-tab="register">注册</div>
+            </div>
+            
+            <div class="auth-content">
+                <!-- 登录表单 -->
+                <div class="auth-form active" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginUsername">用户名</label>
+                        <input type="text" id="loginUsername" placeholder="请输入用户名">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">密码</label>
+                        <input type="password" id="loginPassword" placeholder="请输入密码">
+                    </div>
+                    <button class="btn btn-primary" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        登录
+                    </button>
+                    <div class="forgot-password">
+                        <a href="#" id="forgotPasswordLink">忘记密码？</a>
+                    </div>
+                </div>
+                
+                <!-- 注册表单 -->
+                <div class="auth-form" id="registerForm">
+                    <div class="form-group">
+                        <label for="registerUsername">用户名</label>
+                        <input type="text" id="registerUsername" placeholder="请输入用户名">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">密码</label>
+                        <input type="password" id="registerPassword" placeholder="请输入密码">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">确认密码</label>
+                        <input type="password" id="confirmPassword" placeholder="请再次输入密码">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">邮箱地址</label>
+                        <input type="email" id="registerEmail" placeholder="请输入邮箱地址">
+                    </div>
+                    <button class="btn btn-primary" id="registerBtn">
+                        <i class="fas fa-user-plus"></i>
+                        注册
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 身份选择模态框 -->
+    <div class="role-modal" id="roleModal">
+        <div class="role-container">
+            <div class="role-header">
+                <h2>选择您的身份</h2>
+                <p>请选择您在教育中的角色，每个账户只能选择一种身份</p>
+            </div>
+            
+            <div class="role-content">
+                <div class="role-selection">
+                    <div class="role-option" data-role="student">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div class="role-name">大学生</div>
+                        <div class="role-desc">分享学习经验</div>
+                    </div>
+                    
+                    <div class="role-option" data-role="parent">
+                        <i class="fas fa-users"></i>
+                        <div class="role-name">家长</div>
+                        <div class="role-desc">分享教育经验</div>
+                    </div>
+                    
+                    <div class="role-option" data-role="teacher">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <div class="role-name">老师</div>
+                        <div class="role-desc">分享教学经验</div>
+                    </div>
+                </div>
+                
+                <div class="school-input" id="schoolInput">
+                    <label for="school">学校名称</label>
+                    <input type="text" id="school" placeholder="请输入您的学校名称">
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="confirmRoleBtn">
+                        <i class="fas fa-check"></i>
+                        确认身份
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 页面头部 -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-heart"></i>
+                知心
+            </div>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <div class="user-avatar" id="userAvatar"></div>
+                <div class="user-details">
+                    <div class="user-name" id="userName"></div>
+                    <div class="user-role" id="userRole"></div>
+                </div>
+                <button class="profile-btn" id="profileBtn">
+                    <i class="fas fa-user"></i>
+                    个人中心
+                </button>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    退出
+                </button>
+            </div>
+            <button class="btn btn-secondary" id="loginBtnHeader">
+                <i class="fas fa-sign-in-alt"></i>
+                登录/注册
+            </button>
+        </div>
+    </header>
+    
+    <!-- 主要内容区域 -->
+    <main class="container">
+        <!-- 首页 -->
+        <div id="homePage">
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-comments"></i>
+                </h1>
+            </div>
+            
+            <!-- 游客提示区域 -->
+            <div class="guest-notice" id="guestNotice">
+                <div class="notice-content">
+                    <div class="notice-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="notice-text">
+                        <h3>欢迎来到知心！</h3>
+                        <p>您正在以游客身份浏览，可以查看所有问题和回答。</p>
+                        <p>如需提问或回答问题，请先登录或注册账号。</p>
+                        <button class="btn btn-primary" id="guestLoginBtn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            立即登录/注册
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="questions-container" id="questionsList">
+                <!-- 问题列表将通过JavaScript动态生成 -->
+            </div>
+        </div>
+        
+        <!-- 问题详情页 -->
+        <div id="questionDetailPage" class="hidden">
+            <button class="btn btn-secondary" id="backToHomeBtn">
+                <i class="fas fa-arrow-left"></i>
+                返回首页
+            </button>
+            
+            <div class="question-detail" id="questionDetail">
+                <!-- 问题详情将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="answers-section">
+                <div class="answers-header">
+                    <h2 class="answers-title">
+                        <i class="fas fa-comments"></i>
+                        回答 (<span id="answerCount">0</span>)
+                    </h2>
+                    <div class="sort-options">
+                        <button class="sort-btn active" data-sort="time">
+                            <i class="fas fa-clock"></i>
+                            按时间
+                        </button>
+                        <button class="sort-btn" data-sort="popularity">
+                            <i class="fas fa-fire"></i>
+                            按热度
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="answers-container" id="answersList">
+                    <!-- 回答列表将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 回答表单 -->
+            <div class="answer-form" id="answerForm">
+                <h3>
+                    <i class="fas fa-pen"></i>
+                    写回答
+                </h3>
+                <div class="form-group">
+                    <textarea id="answerContent" placeholder="请写下您的回答..."></textarea>
+                </div>
+                <button class="btn btn-primary" id="submitAnswerBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    提交回答
+                </button>
+            </div>
+            
+            <!-- 游客回答提示 -->
+            <div class="guest-answer-notice" id="guestAnswerNotice" style="display: none;">
+                <div class="notice-content">
+                    <div class="notice-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="notice-text">
+                        <h3>需要登录才能回答</h3>
+                        <p>请先登录或注册账号，即可参与回答问题。</p>
+                        <button class="btn btn-primary" id="guestAnswerLoginBtn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            立即登录/注册
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 发布问题页 -->
+        <div id="askQuestionPage" class="hidden">
+            <button class="btn btn-secondary" id="backToHomeFromAskBtn">
+                <i class="fas fa-arrow-left"></i>
+                返回首页
+            </button>
+            
+            <div class="question-form">
+                <h2>
+                    <i class="fas fa-question-circle"></i>
+                    <span id="questionPageTitle">发布问题</span>
+                </h2>
+                <p class="question-description" id="questionPageDescription">
+                    请详细描述您的问题，以便获得更准确的回答
+                </p>
+                
+                <div class="form-group">
+                    <label for="questionTitle">问题标题</label>
+                    <input type="text" id="questionTitle" placeholder="请输入问题标题">
+                </div>
+                
+                <div class="form-group">
+                    <label for="questionContent">问题详情</label>
+                    <textarea id="questionContent" placeholder="请详细描述您的问题..." style="min-height: 200px;"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>问题分类</label>
+                    <div class="category-select">
+                        <div class="category-option" data-category="study">
+                            <input type="radio" id="study" name="category" value="study">
+                            <label for="study">学习</label>
+                        </div>
+                        
+                        <div class="category-option" data-category="admission">
+                            <input type="radio" id="admission" name="category" value="admission">
+                            <label for="admission">升学</label>
+                        </div>
+                        
+                        <div class="category-option" data-category="life">
+                            <input type="radio" id="life" name="category" value="life">
+                            <label for="life">生活</label>
+                        </div>
+                        
+                        <div class="category-option" data-category="career">
+                            <input type="radio" id="career" name="category" value="career">
+                            <label for="career">就业</label>
+                        </div>
+                        
+                        <div class="category-option" data-category="education">
+                            <input type="radio" id="education" name="category" value="education">
+                            <label for="education">教育</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" id="submitQuestionBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    发布问题
+                </button>
+            </div>
+        </div>
+        
+        <!-- 个人中心页 -->
+        <div id="profilePage" class="hidden">
+            <button class="btn btn-secondary" id="backToHomeFromProfileBtn">
+                <i class="fas fa-arrow-left"></i>
+                返回首页
+            </button>
+            
+            <div class="profile-container">
+                <!-- 个人中心侧边栏 -->
+                <div class="profile-sidebar">
+                    <div class="profile-user-card">
+                        <div class="profile-avatar" id="profileAvatar"></div>
+                        <div class="profile-user-info">
+                            <div class="profile-name" id="profileName"></div>
+                            <div class="profile-role" id="profileRole"></div>
+                            <div class="profile-school" id="profileSchool" style="display: none;">
+                                <i class="fas fa-school"></i>
+                                <span id="profileSchoolText"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-menu">
+                        <div class="menu-item active" data-tab="info">
+                            <i class="fas fa-user-edit"></i>
+                            个人信息
+                        </div>
+                        <div class="menu-item" data-tab="questions">
+                            <i class="fas fa-question-circle"></i>
+                            我的问题
+                        </div>
+                        <div class="menu-item" data-tab="answers">
+                            <i class="fas fa-comment"></i>
+                            我的回答
+                        </div>
+                        <div class="menu-item" data-tab="favorites">
+                            <i class="fas fa-heart"></i>
+                            我的收藏
+                        </div>
+                        <div class="menu-item" data-tab="study">
+                            <i class="fas fa-book"></i>
+                            学习笔记
+                        </div>
+                        <div class="menu-item" data-tab="calendar">
+                            <i class="fas fa-calendar-alt"></i>
+                            学习计划
+                        </div>
+                        <div class="menu-item" data-tab="settings">
+                            <i class="fas fa-cog"></i>
+                            个人设置
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 个人中心内容区 -->
+                <div class="profile-content">
+                    <!-- 个人信息 -->
+                    <div class="tab-content active" id="infoTab">
+                        <div class="content-header">
+                            <h2>
+                                <i class="fas fa-user-edit"></i>
+                                个人信息
+                            </h2>
+                        </div>
+                        
+                        <div class="profile-form">
+                            <div class="form-group">
+                                <label for="editNickname">昵称</label>
+                                <input type="text" id="editNickname" placeholder="请输入昵称">
+                            </div>
+                            
+                            <div class="form-group" id="editSchoolGroup" style="display: none;">
+                                <label for="editSchool">学校名称</label>
+                                <input type="text" id="editSchool" placeholder="请输入学校名称">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>身份</label>
+                                <div class="role-display" id="roleDisplay"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>注册时间</label>
+                                <div class="register-time" id="registerTime"></div>
+                            </div>
+                            
+                            <button class="btn btn-primary" id="saveProfileBtn">
+                                <i class="fas fa-save"></i>
+                                保存修改
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 我的问题 -->
+                    <div class="tab-content" id="questionsTab">
+                        <div class="content-header">
+                            <h2>
+                                <i class="fas fa-question-circle"></i>
+                                我的问题
+                            </h2>
+                        </div>
+                        
+                        <div class="my-questions-container" id="myQuestionsList">
+                            <!-- 我的问题将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 我的回答 -->
+                    <div class="tab-content" id="answersTab">
+                        <div class="content-header">
+                            <h2>
+                                <i class="fas fa-comment"></i>
+                                我的回答
+                            </h2>
+                        </div>
+                        
+                        <div class="my-answers-container" id="myAnswersList">
+                            <!-- 我的回答将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 我的收藏 -->
+                    <div class="tab-content" id="favoritesTab">
+                        <div class="content-header">
+                            <h2>
+                                <i class="fas fa-heart"></i>
+                                我的收藏
+                            </h2>
+                        </div>
+                        
+                        <div class="favorites-container" id="favoritesList">
+                            <!-- 收藏的内容将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 学习笔记 -->
+                    <div class="tab-content" id="studyTab">
+                        <div class="content-header">
+                            <h2>
+                                <i class="fas fa-book"></i>
+                                学习笔记
+                            </h2>
+                            <button class="btn btn-primary" id="addNoteBtn">
+                                <i class="fas fa-plus"></i>
+                                新建笔记
+                            </button>
+                        </div>
+                        
+                        <div class="notes-container" id="notesList">
+                            <!-- 笔记列表将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 学习计划 -->
+                    <div class="tab-content" id="calendarTab">
+                        <div class="content-header">
+                            <h2>
+                                <i class="fas fa-calendar-alt"></i>
+                                学习计划
+                            </h2>
+                            <button class="btn btn-primary" id="addPlanBtn">
+                                <i class="fas fa-plus"></i>
+                                新建计划
+                            </button>
+                        </div>
+                        
+                        <div class="calendar-container">
+                            <div class="calendar-header">
+                                <button class="btn btn-secondary" id="prevMonthBtn">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <div class="calendar-title" id="calendarTitle">2026年2月</div>
+                                <button class="btn btn-secondary" id="nextMonthBtn">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="calendar-grid" id="calendarGrid">
+                                <!-- 日历将通过JavaScript动态生成 -->
+                            </div>
+                            
+                            <div class="plan-list" id="planList">
+                                <!-- 计划列表将通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 个人设置 -->
+                    <div class="tab-content" id="settingsTab">
+                        <div class="content-header">
+                            <h2>
+                                <i class="fas fa-cog"></i>
+                                个人设置
+                            </h2>
+                        </div>
+                        
+                        <div class="settings-form">
+                            <div class="setting-item">
+                                <div class="setting-label">
+                                    <i class="fas fa-bell"></i>
+                                    消息提醒
+                                </div>
+                                <div class="setting-control">
+                                    <label class="switch">
+                                        <input type="checkbox" id="notificationToggle" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-label">
+                                    <i class="fas fa-user-secret"></i>
+                                    隐私保护
+                                </div>
+                                <div class="setting-control">
+                                    <select id="privacySelect">
+                                        <option value="public">公开</option>
+                                        <option value="friends">仅关注者</option>
+                                        <option value="private">私密</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-label">
+                                    <i class="fas fa-sync-alt"></i>
+                                    自动同步
+                                </div>
+                                <div class="setting-control">
+                                    <label class="switch">
+                                        <input type="checkbox" id="autoSyncToggle" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-item danger-zone">
+                                <div class="setting-label">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    危险操作
+                                </div>
+                                <div class="setting-control">
+                                    <button class="btn btn-danger" id="deleteAccountBtn">
+                                        <i class="fas fa-user-times"></i>
+                                        注销账号
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary" id="saveSettingsBtn">
+                                <i class="fas fa-save"></i>
+                                保存设置
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 笔记模态框 -->
+    <div class="modal" id="noteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">新建笔记</h3>
+                <button class="modal-close" id="closeNoteModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <label for="noteTitle">笔记标题</label>
+                <input type="text" id="noteTitle" placeholder="请输入笔记标题">
+            </div>
+            
+            <div class="form-group">
+                <label for="noteContent">笔记内容</label>
+                <textarea id="noteContent" rows="6" placeholder="请输入笔记内容"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="noteTags">标签（用逗号分隔）</label>
+                <input type="text" id="noteTags" placeholder="如：数学, 物理, 复习">
+            </div>
+            
+            <div class="form-actions">
+                <button class="btn btn-primary" id="saveNoteBtn">
+                    <i class="fas fa-save"></i>
+                    保存笔记
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 计划模态框 -->
+    <div class="modal" id="planModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">新建学习计划</h3>
+                <button class="modal-close" id="closePlanModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <label for="planTitle">计划标题</label>
+                <input type="text" id="planTitle" placeholder="请输入计划标题">
+            </div>
+            
+            <div class="form-group">
+                <label for="planDate">计划日期</label>
+                <input type="date" id="planDate">
+            </div>
+            
+            <div class="form-group">
+                <label for="planTime">计划时间</label>
+                <input type="time" id="planTime">
+            </div>
+            
+            <div class="form-group">
+                <label for="planDescription">计划描述</label>
+                <textarea id="planDescription" rows="4" placeholder="请输入计划描述"></textarea>
+            </div>
+            
+            <div class="form-actions">
+                <button class="btn btn-primary" id="savePlanBtn">
+                    <i class="fas fa-save"></i>
+                    保存计划
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 忘记密码模态框 -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">忘记密码</h3>
+                <button class="modal-close" id="closeForgotPasswordModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="forgot-password-content">
+                <div class="forgot-password-steps">
+                    <div class="step active" id="step1">
+                        <div class="step-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="step-title">输入邮箱</div>
+                        <div class="step-description">请输入您注册时使用的邮箱地址</div>
+                        
+                        <div class="form-group">
+                            <label for="resetEmail">邮箱地址</label>
+                            <input type="email" id="resetEmail" placeholder="请输入邮箱地址">
+                        </div>
+                        
+                        <button class="btn btn-primary" id="sendResetCodeBtn">
+                            <i class="fas fa-paper-plane"></i>
+                            发送验证码
+                        </button>
+                    </div>
+                    
+                    <div class="step" id="step2">
+                        <div class="step-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <div class="step-title">输入验证码</div>
+                        <div class="step-description">请输入发送到您邮箱的验证码</div>
+                        
+                        <div class="form-group">
+                            <label for="resetCode">验证码</label>
+                            <input type="text" id="resetCode" placeholder="请输入6位验证码">
+                        </div>
+                        
+                        <button class="btn btn-primary" id="verifyResetCodeBtn">
+                            <i class="fas fa-check"></i>
+                            验证
+                        </button>
+                        
+                        <button class="btn btn-secondary" id="resendCodeBtn">
+                            <i class="fas fa-redo"></i>
+                            重新发送
+                        </button>
+                    </div>
+                    
+                    <div class="step" id="step3">
+                        <div class="step-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="step-title">重置密码</div>
+                        <div class="step-description">请输入您的新密码</div>
+                        
+                        <div class="form-group">
+                            <label for="newPassword">新密码</label>
+                            <input type="password" id="newPassword" placeholder="请输入新密码">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">确认密码</label>
+                            <input type="password" id="confirmPassword" placeholder="请再次输入新密码">
+                        </div>
+                        
+                        <button class="btn btn-primary" id="resetPasswordBtn">
+                            <i class="fas fa-save"></i>
+                            重置密码
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="step-indicators">
+                    <div class="indicator active" data-step="1">1</div>
+                    <div class="indicator" data-step="2">2</div>
+                    <div class="indicator" data-step="3">3</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 浮动操作按钮 -->
+    <button class="fab" id="fabBtn">
+        <i class="fas fa-plus"></i>
+    </button>
+    
+    <script>
+        // 全局变量
+        let currentUser = null;
+        let questions = [];
+        let currentQuestionId = null;
+        let currentSortMethod = 'time';
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查本地存储中是否有用户信息
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUserDisplay();
+            } else {
+                // 游客模式，更新显示
+                updateUserDisplay();
+            }
+            
+            // 加载问题并显示首页
+            loadQuestions();
+            showHomePage();
+            
+            // 绑定事件监听器
+            bindEventListeners();
+        });
+        
+        // 绑定事件监听器
+        function bindEventListeners() {
+            // 登录/注册相关
+            document.getElementById('loginBtnHeader').addEventListener('click', showAuthModal);
+            document.getElementById('guestLoginBtn').addEventListener('click', showAuthModal);
+            document.getElementById('guestAnswerLoginBtn').addEventListener('click', showAuthModal);
+            document.getElementById('authCloseBtn').addEventListener('click', hideAuthModal);
+            document.getElementById('loginBtn').addEventListener('click', login);
+            document.getElementById('registerBtn').addEventListener('click', register);
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+            
+            // 忘记密码相关
+            document.getElementById('forgotPasswordLink').addEventListener('click', showForgotPasswordModal);
+            document.getElementById('closeForgotPasswordModal').addEventListener('click', hideForgotPasswordModal);
+            document.getElementById('sendResetCodeBtn').addEventListener('click', sendResetCode);
+            document.getElementById('verifyResetCodeBtn').addEventListener('click', verifyResetCode);
+            document.getElementById('resendCodeBtn').addEventListener('click', resendCode);
+            document.getElementById('resetPasswordBtn').addEventListener('click', resetPassword);
+            
+            // 个人中心相关
+            document.getElementById('profileBtn').addEventListener('click', showProfilePage);
+            document.getElementById('backToHomeFromProfileBtn').addEventListener('click', showHomePage);
+            document.getElementById('saveProfileBtn').addEventListener('click', saveProfile);
+            document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
+            document.getElementById('deleteAccountBtn').addEventListener('click', deleteAccount);
+            
+            // 笔记相关
+            document.getElementById('addNoteBtn').addEventListener('click', showNoteModal);
+            document.getElementById('closeNoteModal').addEventListener('click', hideNoteModal);
+            document.getElementById('saveNoteBtn').addEventListener('click', saveNote);
+            
+            // 计划相关
+            document.getElementById('addPlanBtn').addEventListener('click', showPlanModal);
+            document.getElementById('closePlanModal').addEventListener('click', hidePlanModal);
+            document.getElementById('savePlanBtn').addEventListener('click', savePlan);
+            document.getElementById('prevMonthBtn').addEventListener('click', showPrevMonth);
+            document.getElementById('nextMonthBtn').addEventListener('click', showNextMonth);
+            
+            // 标签页切换
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    
+                    // 更新标签页状态
+                    document.querySelectorAll('.auth-tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // 显示对应表单
+                    document.querySelectorAll('.auth-form').forEach(form => {
+                        form.classList.remove('active');
+                    });
+                    document.getElementById(tabName + 'Form').classList.add('active');
+                });
+            });
+            
+            // 身份选择相关
+            document.getElementById('confirmRoleBtn').addEventListener('click', confirmRole);
+            
+            // 角色选项点击
+            document.querySelectorAll('.role-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const role = this.getAttribute('data-role');
+                    
+                    // 更新选中状态
+                    document.querySelectorAll('.role-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    
+                    // 如果选择大学生，显示学校输入框
+                    if (role === 'student') {
+                        document.getElementById('schoolInput').classList.add('active');
+                    } else {
+                        document.getElementById('schoolInput').classList.remove('active');
+                    }
+                });
+            });
+            
+            // 分类选项点击
+            document.querySelectorAll('.category-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    document.getElementById(category).checked = true;
+                    
+                    // 更新选中状态
+                    document.querySelectorAll('.category-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                });
+            });
+            
+            // 页面导航
+            document.getElementById('backToHomeBtn').addEventListener('click', showHomePage);
+            document.getElementById('backToHomeFromAskBtn').addEventListener('click', showHomePage);
+            document.getElementById('fabBtn').addEventListener('click', showAskQuestionPage);
+            
+            // 问题提交
+            document.getElementById('submitQuestionBtn').addEventListener('click', submitQuestion);
+            
+            // 回答提交
+            document.getElementById('submitAnswerBtn').addEventListener('click', submitAnswer);
+            
+            // 排序按钮
+            document.querySelectorAll('.sort-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    currentSortMethod = this.getAttribute('data-sort');
+                    
+                    // 更新选中状态
+                    document.querySelectorAll('.sort-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // 重新加载回答
+                    if (currentQuestionId) {
+                        loadAnswers(currentQuestionId);
+                    }
+                });
+            });
+            
+            // 个人中心菜单切换
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    
+                    // 更新菜单项状态
+                    document.querySelectorAll('.menu-item').forEach(i => {
+                        i.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // 显示对应标签页
+                    document.querySelectorAll('.tab-content').forEach(tab => {
+                        tab.classList.remove('active');
+                    });
+                    document.getElementById(tabName + 'Tab').classList.add('active');
+                    
+                    // 加载对应内容
+                    if (tabName === 'questions') {
+                        loadMyQuestions();
+                    } else if (tabName === 'answers') {
+                        loadMyAnswers();
+                    } else if (tabName === 'favorites') {
+                        loadFavorites();
+                    } else if (tabName === 'study') {
+                        loadNotes();
+                    } else if (tabName === 'calendar') {
+                        loadCalendar();
+                    }
+                });
+            });
+        }
+        
+        // 显示登录/注册模态框
+        function showAuthModal() {
+            document.getElementById('authModal').classList.add('active');
+        }
+        
+        // 隐藏登录/注册模态框
+        function hideAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+        
+        // 显示身份选择模态框
+        function showRoleModal() {
+            document.getElementById('roleModal').classList.add('active');
+        }
+        
+        // 隐藏身份选择模态框
+        function hideRoleModal() {
+            document.getElementById('roleModal').classList.remove('active');
+        }
+        
+        // 登录功能
+        function login() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            if (!username || !password) {
+                alert('请输入用户名和密码');
+                return;
+            }
+            
+            // 从本地存储获取用户数据
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                updateUserDisplay();
+                hideAuthModal();
+                loadQuestions();
+                showHomePage();
+                
+                // 清空表单
+                document.getElementById('loginUsername').value = '';
+                document.getElementById('loginPassword').value = '';
+                
+                alert('登录成功！');
+            } else {
+                alert('用户名或密码错误');
+            }
+        }
+        
+        // 注册功能
+        function register() {
+            const username = document.getElementById('registerUsername').value.trim();
+            const password = document.getElementById('registerPassword').value.trim();
+            const confirmPassword = document.getElementById('confirmPassword').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            
+            if (!username || !password || !confirmPassword || !email) {
+                alert('请填写所有字段');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('两次输入的密码不一致');
+                return;
+            }
+            
+            // 验证邮箱格式
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('请输入有效的邮箱地址');
+                return;
+            }
+            
+            // 从本地存储获取用户数据
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // 检查用户名是否已存在
+            if (users.find(u => u.username === username)) {
+                alert('用户名已存在');
+                return;
+            }
+            
+            // 检查邮箱是否已存在
+            if (users.find(u => u.email === email)) {
+                alert('邮箱已被注册');
+                return;
+            }
+            
+            // 创建新用户
+            const newUser = {
+                id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                username: username,
+                password: password,
+                email: email,
+                role: null, // 身份在下一步选择
+                school: '',
+                nickname: username,
+                registerTime: new Date().toLocaleDateString('zh-CN')
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // 清空表单
+            document.getElementById('registerUsername').value = '';
+            document.getElementById('registerPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            document.getElementById('registerEmail').value = '';
+            
+            // 切换到登录标签页
+            document.querySelectorAll('.auth-tab').forEach(t => {
+                t.classList.remove('active');
+            });
+            document.querySelector('[data-tab="login"]').classList.add('active');
+            
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.classList.remove('active');
+            });
+            document.getElementById('loginForm').classList.add('active');
+            
+            alert('注册成功！请登录');
+        }
+        
+        // 退出登录
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('loginBtnHeader').style.display = 'flex';
+            showAuthModal();
+        }
+        
+        // 确认身份选择
+        function confirmRole() {
+            const selectedRole = document.querySelector('.role-option.selected');
+            
+            if (!selectedRole) {
+                alert('请选择您的身份');
+                return;
+            }
+            
+            const role = selectedRole.getAttribute('data-role');
+            let school = '';
+            
+            if (role === 'student') {
+                school = document.getElementById('school').value.trim();
+                if (!school) {
+                    alert('请输入学校名称');
+                    return;
+                }
+            }
+            
+            // 更新用户身份
+            currentUser.role = role;
+            currentUser.school = school;
+            
+            // 更新本地存储中的用户数据
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            updateUserDisplay();
+            hideRoleModal();
+            
+            alert('身份设置成功！');
+        }
+        
+        // 更新用户显示
+        function updateUserDisplay() {
+            if (!currentUser) {
+                document.getElementById('userInfo').style.display = 'none';
+                document.getElementById('loginBtnHeader').style.display = 'flex';
+                document.getElementById('guestNotice').style.display = 'block';
+                return;
+            }
+            
+            document.getElementById('userInfo').style.display = 'flex';
+            document.getElementById('loginBtnHeader').style.display = 'none';
+            document.getElementById('guestNotice').style.display = 'none';
+            
+            const roleText = {
+                student: '大学生',
+                parent: '家长',
+                teacher: '老师'
+            };
+            
+            const userAvatar = document.getElementById('userAvatar');
+            userAvatar.textContent = currentUser.nickname.charAt(0).toUpperCase();
+            
+            document.getElementById('userName').textContent = currentUser.nickname;
+            
+            const userRole = document.getElementById('userRole');
+            userRole.textContent = roleText[currentUser.role];
+            userRole.className = 'user-role ' + currentUser.role;
+            
+            // 如果用户还没有选择身份，显示身份选择模态框
+            if (!currentUser.role) {
+                showRoleModal();
+            }
+        }
+        
+        // 显示首页
+        function showHomePage() {
+            document.getElementById('homePage').classList.remove('hidden');
+            document.getElementById('questionDetailPage').classList.add('hidden');
+            document.getElementById('askQuestionPage').classList.add('hidden');
+            document.getElementById('profilePage').classList.add('hidden');
+            loadQuestions();
+        }
+        
+        // 显示问题详情页
+        function showQuestionDetailPage(questionId) {
+            currentQuestionId = questionId;
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('questionDetailPage').classList.remove('hidden');
+            document.getElementById('askQuestionPage').classList.add('hidden');
+            
+            // 根据登录状态显示不同的回答区域
+            if (currentUser) {
+                document.getElementById('answerForm').style.display = 'block';
+                document.getElementById('guestAnswerNotice').style.display = 'none';
+            } else {
+                document.getElementById('answerForm').style.display = 'none';
+                document.getElementById('guestAnswerNotice').style.display = 'block';
+            }
+            
+            loadQuestionDetail(questionId);
+            loadAnswers(questionId);
+        }
+        
+        // 显示发布问题页
+        function showAskQuestionPage() {
+            // 检查用户是否已登录
+            if (!currentUser) {
+                showAuthModal();
+                return;
+            }
+            
+            // 检查用户是否已选择身份
+            if (!currentUser.role) {
+                showRoleModal();
+                return;
+            }
+            
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('questionDetailPage').classList.add('hidden');
+            document.getElementById('profilePage').classList.add('hidden');
+            document.getElementById('askQuestionPage').classList.remove('hidden');
+            
+            // 根据用户身份显示不同的引导文字和分类选项
+            updateQuestionPageForRole(currentUser.role);
+        }
+        
+        // 显示个人中心页面
+        function showProfilePage() {
+            // 检查用户是否已登录
+            if (!currentUser) {
+                showAuthModal();
+                return;
+            }
+            
+            // 检查用户是否已选择身份
+            if (!currentUser.role) {
+                showRoleModal();
+                return;
+            }
+            
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('questionDetailPage').classList.add('hidden');
+            document.getElementById('askQuestionPage').classList.add('hidden');
+            document.getElementById('profilePage').classList.remove('hidden');
+            
+            // 加载个人信息
+            loadProfileInfo();
+        }
+        
+        // 加载问题列表
+        function loadQuestions() {
+            // 从本地存储加载问题
+            const savedQuestions = localStorage.getItem('questions');
+            if (savedQuestions) {
+                questions = JSON.parse(savedQuestions);
+            } else {
+                // 如果没有保存的问题，使用示例数据
+                questions = [
+                    {
+                        id: 1,
+                        title: '如何提高孩子的学习兴趣？',
+                        content: '我家孩子上小学三年级，对学习没有兴趣，总是玩手机游戏，请问有什么好的方法可以提高他的学习兴趣吗？',
+                        category: 'education',
+                        author: {
+                            name: '焦虑的妈妈',
+                            role: 'parent'
+                        },
+                        createTime: '2026-02-07 10:30',
+                        answerCount: 5
+                    },
+                    {
+                        id: 2,
+                        title: '大学生如何平衡学习和兼职？',
+                        content: '我是一名大二学生，想找一份兼职锻炼自己，但又担心影响学习，请问大家有什么好的建议吗？',
+                        category: 'study',
+                        author: {
+                            name: '努力的小明',
+                            role: 'student',
+                            school: '清华大学'
+                        },
+                        createTime: '2026-02-07 14:20',
+                        answerCount: 8
+                    },
+                    {
+                        id: 3,
+                        title: '如何准备考研英语？',
+                        content: '我计划明年考研，英语基础比较薄弱，请问应该如何系统准备考研英语？有什么好的资料推荐吗？',
+                        category: 'admission',
+                        author: {
+                            name: '考研党',
+                            role: 'student',
+                            school: '复旦大学'
+                        },
+                        createTime: '2026-02-06 09:15',
+                        answerCount: 12
+                    }
+                ];
+                saveQuestions();
+            }
+            
+            renderQuestionsList();
+        }
+        
+        // 渲染问题列表
+        function renderQuestionsList() {
+            const questionsList = document.getElementById('questionsList');
+            questionsList.innerHTML = '';
+            
+            if (questions.length === 0) {
+                questionsList.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">暂无问题，快来提问吧！</p>';
+                return;
+            }
+            
+            questions.forEach((question, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                questionCard.addEventListener('click', () => showQuestionDetailPage(question.id));
+                
+                const categoryText = {
+                    study: '学习',
+                    admission: '升学',
+                    life: '生活',
+                    career: '就业',
+                    education: '教育'
+                };
+                
+                questionCard.style.animationDelay = `${index * 0.1}s`;
+                
+                questionCard.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-category ${question.category}">${categoryText[question.category]}</div>
+                        <div class="question-stats">
+                            <i class="fas fa-comment"></i>
+                            <span>${question.answerCount} 回答</span>
+                        </div>
+                    </div>
+                    <h3 class="question-title">${question.title}</h3>
+                    <div class="question-meta">
+                        <div class="question-author">
+                            <div class="author-avatar">${question.author.name.charAt(0).toUpperCase()}</div>
+                            <div class="author-details">
+                                <div class="author-name">${question.author.name}</div>
+                                <div class="author-role ${question.author.role}">
+                                    ${question.author.role === 'student' ? '大学生' : question.author.role === 'parent' ? '家长' : '老师'}
+                                </div>
+                            </div>
+                            ${question.author.school ? `
+                                <div class="school-tag">
+                                    <i class="fas fa-school"></i>
+                                    ${question.author.school}
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="question-time">
+                            <i class="fas fa-clock"></i>
+                            ${question.createTime}
+                        </div>
+                    </div>
+                `;
+                
+                questionsList.appendChild(questionCard);
+            });
+        }
+        
+        // 加载问题详情
+        function loadQuestionDetail(questionId) {
+            const question = questions.find(q => q.id === questionId);
+            if (!question) return;
+            
+            const questionDetail = document.getElementById('questionDetail');
+            
+            const categoryText = {
+                study: '学习',
+                admission: '升学',
+                life: '生活',
+                career: '就业',
+                education: '教育'
+            };
+            
+            questionDetail.innerHTML = `
+                <div class="detail-header">
+                    <div class="detail-title">${question.title}</div>
+                    <div class="detail-meta">
+                        <div class="question-author">
+                            <div class="author-avatar">${question.author.name.charAt(0).toUpperCase()}</div>
+                            <div class="author-details">
+                                <div class="author-name">${question.author.name}</div>
+                                <div class="author-role ${question.author.role}">
+                                    ${question.author.role === 'student' ? '大学生' : question.author.role === 'parent' ? '家长' : '老师'}
+                                </div>
+                            </div>
+                            ${question.author.school ? `
+                                <div class="school-tag">
+                                    <i class="fas fa-school"></i>
+                                    ${question.author.school}
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="question-category ${question.category}">${categoryText[question.category]}</div>
+                        <div class="question-time">
+                            <i class="fas fa-clock"></i>
+                            ${question.createTime}
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-content">${question.content}</div>
+            `;
+            
+            document.getElementById('answerCount').textContent = question.answerCount;
+        }
+        
+        // 加载回答列表
+        function loadAnswers(questionId) {
+            // 从本地存储加载回答
+            const savedAnswers = localStorage.getItem('answers');
+            let answers = [];
+            
+            if (savedAnswers) {
+                answers = JSON.parse(savedAnswers);
+            } else {
+                // 如果没有保存的回答，使用示例数据
+                answers = [
+                    {
+                        id: 1,
+                        questionId: 1,
+                        content: '我建议您可以尝试将学习内容与孩子的兴趣结合起来，比如如果孩子喜欢玩游戏，可以找一些教育类的游戏，或者将学习内容游戏化。另外，制定合理的学习计划，给予适当的奖励也很重要。',
+                        author: {
+                            name: '教育达人',
+                            role: 'teacher'
+                        },
+                        createTime: '2026-02-07 11:00',
+                        likes: 10
+                    },
+                    {
+                        id: 2,
+                        questionId: 1,
+                        content: '我家孩子以前也有同样的问题，我后来发现他对科学实验很感兴趣，就买了一些简单的科学实验套装，和他一起做实验，慢慢培养了对学习的兴趣。关键是找到孩子的兴趣点。',
+                        author: {
+                            name: '有经验的妈妈',
+                            role: 'parent'
+                        },
+                        createTime: '2026-02-07 12:30',
+                        likes: 8
+                    },
+                    {
+                        id: 3,
+                        questionId: 2,
+                        content: '我是一名大三学生，从大二开始做兼职，我的经验是：1. 选择与专业相关的兼职，可以学以致用；2. 控制工作时间，每周不超过15小时；3. 提高学习效率，利用碎片时间学习。这样既能锻炼自己，又不会影响学习。',
+                        author: {
+                            name: '学长',
+                            role: 'student',
+                            school: '北京大学'
+                        },
+                        createTime: '2026-02-07 15:00',
+                        likes: 15
+                    }
+                ];
+                saveAnswers(answers);
+            }
+            
+            // 筛选出当前问题的回答
+            const questionAnswers = answers.filter(a => a.questionId === questionId);
+            
+            // 根据排序方式排序
+            if (currentSortMethod === 'popularity') {
+                questionAnswers.sort((a, b) => b.likes - a.likes);
+            } else {
+                questionAnswers.sort((a, b) => new Date(b.createTime) - new Date(a.createTime));
+            }
+            
+            renderAnswersList(questionAnswers);
+        }
+        
+        // 渲染回答列表
+        function renderAnswersList(answers) {
+            const answersList = document.getElementById('answersList');
+            answersList.innerHTML = '';
+            
+            if (answers.length === 0) {
+                answersList.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">暂无回答，快来回答吧！</p>';
+                return;
+            }
+            
+            answers.forEach((answer, index) => {
+                const answerCard = document.createElement('div');
+                answerCard.className = 'answer-card';
+                answerCard.style.animationDelay = `${index * 0.1}s`;
+                
+                const roleText = {
+                    student: '大学生',
+                    parent: '家长',
+                    teacher: '老师'
+                };
+                
+                answerCard.innerHTML = `
+                    <div class="answer-header">
+                        <div class="answer-author">
+                            <div class="author-avatar">${answer.author.name.charAt(0).toUpperCase()}</div>
+                            <div class="author-details">
+                                <div class="author-name">${answer.author.name}</div>
+                                <div class="author-role ${answer.author.role}">
+                                    ${roleText[answer.author.role]}
+                                </div>
+                            </div>
+                            ${answer.author.school ? `
+                                <div class="school-tag">
+                                    <i class="fas fa-school"></i>
+                                    ${answer.author.school}
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="answer-time">
+                            <i class="fas fa-clock"></i>
+                            ${answer.createTime}
+                        </div>
+                    </div>
+                    <div class="answer-content">${answer.content}</div>
+                `;
+                
+                answersList.appendChild(answerCard);
+            });
+        }
+        
+        // 提交问题
+        function submitQuestion() {
+            if (!currentUser) {
+                alert('请先登录');
+                showAuthModal();
+                return;
+            }
+            
+            if (!currentUser.role) {
+                alert('请先选择身份');
+                showRoleModal();
+                return;
+            }
+            
+            const title = document.getElementById('questionTitle').value.trim();
+            const content = document.getElementById('questionContent').value.trim();
+            const categoryElement = document.querySelector('input[name="category"]:checked');
+            
+            if (!title) {
+                alert('请输入问题标题');
+                return;
+            }
+            
+            if (!content) {
+                alert('请输入问题详情');
+                return;
+            }
+            
+            if (!categoryElement) {
+                alert('请选择问题分类');
+                return;
+            }
+            
+            const category = categoryElement.value;
+            
+            // 创建新问题
+            const newQuestion = {
+                id: questions.length > 0 ? Math.max(...questions.map(q => q.id)) + 1 : 1,
+                title: title,
+                content: content,
+                category: category,
+                author: {
+                    name: currentUser.nickname,
+                    role: currentUser.role,
+                    school: currentUser.school || ''
+                },
+                createTime: new Date().toLocaleString('zh-CN'),
+                answerCount: 0
+            };
+            
+            // 添加到问题列表
+            questions.unshift(newQuestion);
+            saveQuestions();
+            
+            // 清空表单
+            document.getElementById('questionTitle').value = '';
+            document.getElementById('questionContent').value = '';
+            document.querySelectorAll('input[name="category"]').forEach(input => {
+                input.checked = false;
+            });
+            document.querySelectorAll('.category-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // 返回首页
+            showHomePage();
+            
+            alert('问题发布成功！');
+        }
+        
+        // 提交回答
+        function submitAnswer() {
+            if (!currentUser) {
+                alert('请先登录');
+                showAuthModal();
+                return;
+            }
+            
+            if (!currentUser.role) {
+                alert('请先选择身份');
+                showRoleModal();
+                return;
+            }
+            
+            const content = document.getElementById('answerContent').value.trim();
+            
+            if (!content) {
+                alert('请输入回答内容');
+                return;
+            }
+            
+            // 从本地存储加载回答
+            const savedAnswers = localStorage.getItem('answers');
+            let answers = [];
+            
+            if (savedAnswers) {
+                answers = JSON.parse(savedAnswers);
+            }
+            
+            // 创建新回答
+            const newAnswer = {
+                id: answers.length > 0 ? Math.max(...answers.map(a => a.id)) + 1 : 1,
+                questionId: currentQuestionId,
+                content: content,
+                author: {
+                    name: currentUser.nickname,
+                    role: currentUser.role,
+                    school: currentUser.school || ''
+                },
+                createTime: new Date().toLocaleString('zh-CN'),
+                likes: 0
+            };
+            
+            // 添加到回答列表
+            answers.unshift(newAnswer);
+            saveAnswers(answers);
+            
+            // 更新问题的回答数
+            const question = questions.find(q => q.id === currentQuestionId);
+            if (question) {
+                question.answerCount++;
+                saveQuestions();
+            }
+            
+            // 清空表单
+            document.getElementById('answerContent').value = '';
+            
+            // 重新加载回答
+            loadAnswers(currentQuestionId);
+            
+            alert('回答提交成功！');
+        }
+        
+        // 保存问题到本地存储
+        function saveQuestions() {
+            localStorage.setItem('questions', JSON.stringify(questions));
+        }
+        
+        // 保存回答到本地存储
+        function saveAnswers(answers) {
+            localStorage.setItem('answers', JSON.stringify(answers));
+        }
+        
+        // 加载个人信息
+        function loadProfileInfo() {
+            if (!currentUser) return;
+            
+            // 更新头像
+            const profileAvatar = document.getElementById('profileAvatar');
+            profileAvatar.textContent = currentUser.nickname.charAt(0).toUpperCase();
+            
+            // 更新用户信息
+            document.getElementById('profileName').textContent = currentUser.nickname;
+            
+            const roleText = {
+                student: '大学生',
+                parent: '家长',
+                teacher: '老师'
+            };
+            
+            const profileRole = document.getElementById('profileRole');
+            profileRole.textContent = roleText[currentUser.role];
+            profileRole.className = 'profile-role ' + currentUser.role;
+            
+            // 显示学校信息（仅大学生）
+            if (currentUser.role === 'student' && currentUser.school) {
+                document.getElementById('profileSchool').style.display = 'inline-flex';
+                document.getElementById('profileSchoolText').textContent = currentUser.school;
+            } else {
+                document.getElementById('profileSchool').style.display = 'none';
+            }
+            
+            // 填充编辑表单
+            document.getElementById('editNickname').value = currentUser.nickname;
+            document.getElementById('editSchool').value = currentUser.school || '';
+            
+            // 显示身份
+            const roleDisplay = document.getElementById('roleDisplay');
+            roleDisplay.textContent = roleText[currentUser.role];
+            roleDisplay.className = 'role-display ' + currentUser.role;
+            
+            // 显示学校编辑框（仅大学生）
+            if (currentUser.role === 'student') {
+                document.getElementById('editSchoolGroup').style.display = 'block';
+            } else {
+                document.getElementById('editSchoolGroup').style.display = 'none';
+            }
+            
+            // 显示注册时间
+            const registerTime = currentUser.registerTime || '2026-02-08';
+            document.getElementById('registerTime').textContent = registerTime;
+            
+            // 加载设置
+            loadSettings();
+        }
+        
+        // 根据用户身份更新提问页面
+        function updateQuestionPageForRole(role) {
+            const titleElement = document.getElementById('questionPageTitle');
+            const descriptionElement = document.getElementById('questionPageDescription');
+            
+            // 根据身份设置不同的标题和描述
+            const roleContent = {
+                student: {
+                    title: '提出学习问题',
+                    description: '作为大学生，您可以提出关于学习、升学、就业等方面的问题，获得来自老师和同学的解答'
+                },
+                parent: {
+                    title: '咨询教育问题',
+                    description: '作为家长，您可以咨询关于孩子教育、升学、心理健康等方面的问题，获得专业建议'
+                },
+                teacher: {
+                    title: '分享教育经验',
+                    description: '作为老师，您可以分享教学经验、教育方法，或回答学生和家长的问题'
+                }
+            };
+            
+            const content = roleContent[role] || roleContent.student;
+            titleElement.textContent = content.title;
+            descriptionElement.textContent = content.description;
+            
+            // 根据身份显示不同的分类选项
+            updateCategoryOptions(role);
+        }
+        
+        // 根据用户身份更新分类选项
+        function updateCategoryOptions(role) {
+            // 所有分类选项
+            const allCategories = [
+                { id: 'study', label: '学习', icon: 'fas fa-book' },
+                { id: 'admission', label: '升学', icon: 'fas fa-graduation-cap' },
+                { id: 'life', label: '生活', icon: 'fas fa-heart' },
+                { id: 'career', label: '就业', icon: 'fas fa-briefcase' },
+                { id: 'education', label: '教育', icon: 'fas fa-chalkboard-teacher' }
+            ];
+            
+            // 根据身份推荐的分类
+            const recommendedCategories = {
+                student: ['study', 'admission', 'life', 'career'],
+                parent: ['education', 'admission', 'life'],
+                teacher: ['education', 'study', 'career']
+            };
+            
+            const recommended = recommendedCategories[role] || recommendedCategories.student;
+            
+            // 更新分类选项的显示
+            const categoryContainer = document.querySelector('.category-select');
+            categoryContainer.innerHTML = '';
+            
+            allCategories.forEach(category => {
+                const isRecommended = recommended.includes(category.id);
+                const categoryOption = document.createElement('div');
+                categoryOption.className = `category-option ${isRecommended ? 'recommended' : ''}`;
+                categoryOption.setAttribute('data-category', category.id);
+                
+                categoryOption.innerHTML = `
+                    <input type="radio" id="${category.id}" name="category" value="${category.id}">
+                    <label for="${category.id}">
+                        <i class="${category.icon}"></i>
+                        ${category.label}
+                        ${isRecommended ? '<span class="recommended-badge">推荐</span>' : ''}
+                    </label>
+                `;
+                
+                categoryContainer.appendChild(categoryOption);
+            });
+            
+            // 默认选中第一个推荐的分类
+            if (recommended.length > 0) {
+                document.getElementById(recommended[0]).checked = true;
+            }
+        }
+        
+        // 保存个人信息
+        function saveProfile() {
+            if (!currentUser) return;
+            
+            const nickname = document.getElementById('editNickname').value.trim();
+            const school = document.getElementById('editSchool').value.trim();
+            
+            if (!nickname) {
+                alert('请输入昵称');
+                return;
+            }
+            
+            if (currentUser.role === 'student' && !school) {
+                alert('请输入学校名称');
+                return;
+            }
+            
+            // 更新用户信息
+            currentUser.nickname = nickname;
+            currentUser.school = school;
+            
+            // 更新本地存储中的用户数据
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // 更新页面显示
+            updateUserDisplay();
+            loadProfileInfo();
+            
+            alert('个人信息保存成功！');
+        }
+        
+        // 加载我的问题
+        function loadMyQuestions() {
+            if (!currentUser) return;
+            
+            // 从本地存储加载问题
+            const savedQuestions = localStorage.getItem('questions');
+            let questions = [];
+            
+            if (savedQuestions) {
+                questions = JSON.parse(savedQuestions);
+            }
+            
+            // 筛选出当前用户的问题
+            const myQuestions = questions.filter(q => q.author.name === currentUser.nickname);
+            
+            // 渲染我的问题列表
+            const myQuestionsList = document.getElementById('myQuestionsList');
+            myQuestionsList.innerHTML = '';
+            
+            if (myQuestions.length === 0) {
+                myQuestionsList.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">您还没有发布过问题</p>';
+                return;
+            }
+            
+            myQuestions.forEach((question, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'my-question-card';
+                questionCard.style.animationDelay = `${index * 0.1}s`;
+                
+                const categoryText = {
+                    study: '学习',
+                    admission: '升学',
+                    life: '生活',
+                    career: '就业',
+                    education: '教育'
+                };
+                
+                questionCard.innerHTML = `
+                    <div class="my-question-title">${question.title}</div>
+                    <div class="my-question-meta">
+                        <div class="my-question-stats">
+                            <span><i class="fas fa-comment"></i> ${question.answerCount} 回答</span>
+                            <span class="question-category ${question.category}">${categoryText[question.category]}</span>
+                        </div>
+                        <div class="question-time">
+                            <i class="fas fa-clock"></i>
+                            ${question.createTime}
+                        </div>
+                    </div>
+                `;
+                
+                questionCard.addEventListener('click', () => showQuestionDetailPage(question.id));
+                
+                myQuestionsList.appendChild(questionCard);
+            });
+        }
+        
+        // 加载我的回答
+        function loadMyAnswers() {
+            if (!currentUser) return;
+            
+            // 从本地存储加载回答
+            const savedAnswers = localStorage.getItem('answers');
+            let answers = [];
+            
+            if (savedAnswers) {
+                answers = JSON.parse(savedAnswers);
+            }
+            
+            // 筛选出当前用户的回答
+            const myAnswers = answers.filter(a => a.author.name === currentUser.nickname);
+            
+            // 渲染我的回答列表
+            const myAnswersList = document.getElementById('myAnswersList');
+            myAnswersList.innerHTML = '';
+            
+            if (myAnswers.length === 0) {
+                myAnswersList.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">您还没有回答过问题</p>';
+                return;
+            }
+            
+            myAnswers.forEach((answer, index) => {
+                const answerCard = document.createElement('div');
+                answerCard.className = 'my-answer-card';
+                answerCard.style.animationDelay = `${index * 0.1}s`;
+                
+                // 获取问题信息
+                const savedQuestions = localStorage.getItem('questions');
+                let questions = [];
+                
+                if (savedQuestions) {
+                    questions = JSON.parse(savedQuestions);
+                }
+                
+                const question = questions.find(q => q.id === answer.questionId);
+                
+                answerCard.innerHTML = `
+                    <div class="my-answer-content">${answer.content}</div>
+                    <div class="my-answer-meta">
+                        <div class="my-answer-stats">
+                            <span><i class="fas fa-thumbs-up"></i> ${answer.likes} 点赞</span>
+                            ${question ? `<span><i class="fas fa-question-circle"></i> ${question.title}</span>` : ''}
+                        </div>
+                        <div class="answer-time">
+                            <i class="fas fa-clock"></i>
+                            ${answer.createTime}
+                        </div>
+                    </div>
+                `;
+                
+                if (question) {
+                    answerCard.addEventListener('click', () => showQuestionDetailPage(answer.questionId));
+                }
+                
+                myAnswersList.appendChild(answerCard);
+            });
+        }
+        
+        // 加载设置
+        function loadSettings() {
+            if (!currentUser) return;
+            
+            // 从本地存储加载设置
+            const savedSettings = localStorage.getItem('userSettings');
+            let settings = {
+                notifications: true,
+                privacy: 'public',
+                darkMode: false,
+                language: 'zh-CN'
+            };
+            
+            if (savedSettings) {
+                settings = JSON.parse(savedSettings);
+            }
+            
+            // 应用设置到界面
+            document.getElementById('notificationToggle').checked = settings.notifications;
+            document.getElementById('privacySelect').value = settings.privacy;
+            document.getElementById('darkModeToggle').checked = settings.darkMode;
+            document.getElementById('languageSelect').value = settings.language;
+        }
+        
+        // 保存设置
+        function saveSettings() {
+            if (!currentUser) return;
+            
+            // 获取设置值
+            const settings = {
+                notifications: document.getElementById('notificationToggle').checked,
+                privacy: document.getElementById('privacySelect').value,
+                autoSync: document.getElementById('autoSyncToggle').checked
+            };
+            
+            // 保存到本地存储
+            localStorage.setItem('userSettings', JSON.stringify(settings));
+            
+            alert('设置保存成功！');
+        }
+        
+        // 注销账号
+        function deleteAccount() {
+            if (!currentUser) return;
+            
+            // 确认对话框
+            const confirmDelete = confirm('警告：此操作不可撤销！\n\n注销账号将永久删除您的所有数据，包括：\n• 个人信息\n• 发布的问题\n• 提交的回答\n• 所有设置\n\n您确定要注销账号吗？');
+            
+            if (!confirmDelete) return;
+            
+            // 二次确认
+            const finalConfirm = prompt('请输入"注销"以确认此操作：');
+            if (finalConfirm !== '注销') {
+                alert('输入不正确，操作已取消。');
+                return;
+            }
+            
+            // 从用户列表中删除当前用户
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const updatedUsers = users.filter(u => u.id !== currentUser.id);
+            localStorage.setItem('users', JSON.stringify(updatedUsers));
+            
+            // 删除用户相关数据
+            const questions = JSON.parse(localStorage.getItem('questions') || '[]');
+            const updatedQuestions = questions.filter(q => q.author.name !== currentUser.nickname);
+            localStorage.setItem('questions', JSON.stringify(updatedQuestions));
+            
+            const answers = JSON.parse(localStorage.getItem('answers') || '[]');
+            const updatedAnswers = answers.filter(a => a.author.name !== currentUser.nickname);
+            localStorage.setItem('answers', JSON.stringify(updatedAnswers));
+            
+            // 清除当前用户信息
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('userSettings');
+            
+            // 重置全局变量
+            currentUser = null;
+            
+            // 跳转到首页并刷新
+            alert('账号已成功注销，感谢您使用知心！');
+            window.location.reload();
+        }
+        
+        // 笔记相关功能
+        function showNoteModal() {
+            document.getElementById('noteModal').classList.add('active');
+        }
+        
+        function hideNoteModal() {
+            document.getElementById('noteModal').classList.remove('active');
+            // 清空表单
+            document.getElementById('noteTitle').value = '';
+            document.getElementById('noteContent').value = '';
+            document.getElementById('noteTags').value = '';
+        }
+        
+        function saveNote() {
+            if (!currentUser) return;
+            
+            const title = document.getElementById('noteTitle').value.trim();
+            const content = document.getElementById('noteContent').value.trim();
+            const tagsInput = document.getElementById('noteTags').value.trim();
+            
+            if (!title || !content) {
+                alert('请填写笔记标题和内容');
+                return;
+            }
+            
+            const tags = tagsInput ? tagsInput.split(',').map(tag => tag.trim()) : [];
+            
+            // 获取现有笔记
+            const savedNotes = localStorage.getItem('userNotes');
+            let notes = [];
+            
+            if (savedNotes) {
+                notes = JSON.parse(savedNotes);
+            }
+            
+            // 创建新笔记
+            const newNote = {
+                id: notes.length > 0 ? Math.max(...notes.map(n => n.id)) + 1 : 1,
+                userId: currentUser.id,
+                title: title,
+                content: content,
+                tags: tags,
+                createTime: new Date().toLocaleDateString('zh-CN')
+            };
+            
+            notes.push(newNote);
+            localStorage.setItem('userNotes', JSON.stringify(notes));
+            
+            hideNoteModal();
+            loadNotes();
+            alert('笔记保存成功！');
+        }
+        
+        function loadNotes() {
+            if (!currentUser) return;
+            
+            // 获取笔记
+            const savedNotes = localStorage.getItem('userNotes');
+            let notes = [];
+            
+            if (savedNotes) {
+                notes = JSON.parse(savedNotes);
+            }
+            
+            // 筛选当前用户的笔记
+            const userNotes = notes.filter(n => n.userId === currentUser.id);
+            
+            // 渲染笔记列表
+            const notesList = document.getElementById('notesList');
+            notesList.innerHTML = '';
+            
+            if (userNotes.length === 0) {
+                notesList.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">您还没有创建笔记</p>';
+                return;
+            }
+            
+            userNotes.forEach((note, index) => {
+                const noteItem = document.createElement('div');
+                noteItem.className = 'note-item';
+                noteItem.style.animationDelay = `${index * 0.1}s`;
+                
+                noteItem.innerHTML = `
+                    <div class="note-header">
+                        <div class="note-title">${note.title}</div>
+                        <div class="note-date">${note.createTime}</div>
+                    </div>
+                    <div class="note-content">${note.content}</div>
+                    <div class="note-tags">
+                        ${note.tags.map(tag => `<span class="note-tag">${tag}</span>`).join('')}
+                    </div>
+                `;
+                
+                notesList.appendChild(noteItem);
+            });
+        }
+        
+        // 计划相关功能
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        
+        function showPlanModal() {
+            document.getElementById('planModal').classList.add('active');
+            // 设置默认日期为今天
+            const today = new Date();
+            document.getElementById('planDate').value = today.toISOString().split('T')[0];
+        }
+        
+        function hidePlanModal() {
+            document.getElementById('planModal').classList.remove('active');
+            // 清空表单
+            document.getElementById('planTitle').value = '';
+            document.getElementById('planDate').value = '';
+            document.getElementById('planTime').value = '';
+            document.getElementById('planDescription').value = '';
+        }
+        
+        function savePlan() {
+            if (!currentUser) return;
+            
+            const title = document.getElementById('planTitle').value.trim();
+            const date = document.getElementById('planDate').value;
+            const time = document.getElementById('planTime').value;
+            const description = document.getElementById('planDescription').value.trim();
+            
+            if (!title || !date) {
+                alert('请填写计划标题和日期');
+                return;
+            }
+            
+            // 获取现有计划
+            const savedPlans = localStorage.getItem('userPlans');
+            let plans = [];
+            
+            if (savedPlans) {
+                plans = JSON.parse(savedPlans);
+            }
+            
+            // 创建新计划
+            const newPlan = {
+                id: plans.length > 0 ? Math.max(...plans.map(p => p.id)) + 1 : 1,
+                userId: currentUser.id,
+                title: title,
+                date: date,
+                time: time,
+                description: description,
+                createTime: new Date().toISOString()
+            };
+            
+            plans.push(newPlan);
+            localStorage.setItem('userPlans', JSON.stringify(plans));
+            
+            hidePlanModal();
+            loadCalendar();
+            alert('计划保存成功！');
+        }
+        
+        function loadCalendar() {
+            if (!currentUser) return;
+            
+            // 更新日历标题
+            const monthNames = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+            document.getElementById('calendarTitle').textContent = `${currentYear}年${monthNames[currentMonth]}`;
+            
+            // 获取计划
+            const savedPlans = localStorage.getItem('userPlans');
+            let plans = [];
+            
+            if (savedPlans) {
+                plans = JSON.parse(savedPlans);
+            }
+            
+            // 筛选当前用户的计划
+            const userPlans = plans.filter(p => p.userId === currentUser.id);
+            
+            // 获取当月第一天和最后一天
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            const lastDay = new Date(currentYear, currentMonth + 1, 0);
+            const prevLastDay = new Date(currentYear, currentMonth, 0);
+            
+            // 计算需要显示的天数
+            const startDay = firstDay.getDay(); // 0=周日, 1=周一, ...
+            const totalDays = lastDay.getDate();
+            const prevDays = prevLastDay.getDate();
+            
+            // 渲染日历
+            const calendarGrid = document.getElementById('calendarGrid');
+            calendarGrid.innerHTML = '';
+            
+            // 添加星期标题
+            const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
+            weekDays.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day-header';
+                dayHeader.textContent = day;
+                calendarGrid.appendChild(dayHeader);
+            });
+            
+            // 添加上月末尾日期
+            for (let i = startDay - 1; i >= 0; i--) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = prevDays - i;
+                dayElement.style.opacity = '0.3';
+                calendarGrid.appendChild(dayElement);
+            }
+            
+            // 添加当月日期
+            const today = new Date();
+            for (let i = 1; i <= totalDays; i++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = i;
+                
+                // 检查是否是今天
+                if (currentYear === today.getFullYear() && 
+                    currentMonth === today.getMonth() && 
+                    i === today.getDate()) {
+                    dayElement.classList.add('today');
+                }
+                
+                // 检查是否有计划
+                const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                const hasPlan = userPlans.some(p => p.date === dateStr);
+                if (hasPlan) {
+                    dayElement.classList.add('has-plan');
+                }
+                
+                calendarGrid.appendChild(dayElement);
+            }
+            
+            // 添加下月开头日期
+            const remainingCells = 42 - (startDay + totalDays); // 6行7列=42个格子
+            for (let i = 1; i <= remainingCells; i++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = i;
+                dayElement.style.opacity = '0.3';
+                calendarGrid.appendChild(dayElement);
+            }
+            
+            // 渲染计划列表
+            const planList = document.getElementById('planList');
+            planList.innerHTML = '<h3 style="margin-bottom: 15px;">本月计划</h3>';
+            
+            // 筛选当月计划
+            const monthPlans = userPlans.filter(p => {
+                const planDate = new Date(p.date);
+                return planDate.getFullYear() === currentYear && planDate.getMonth() === currentMonth;
+            });
+            
+            if (monthPlans.length === 0) {
+                planList.innerHTML += '<p style="color: #666;">本月暂无计划</p>';
+            } else {
+                // 按日期排序
+                monthPlans.sort((a, b) => new Date(a.date) - new Date(b.date));
+                
+                monthPlans.forEach(plan => {
+                    const planItem = document.createElement('div');
+                    planItem.className = 'plan-item';
+                    
+                    const planDate = new Date(plan.date);
+                    const dateStr = `${planDate.getMonth() + 1}月${planDate.getDate()}日`;
+                    
+                    planItem.innerHTML = `
+                        <div class="plan-title">${plan.title}</div>
+                        <div class="plan-time">${dateStr} ${plan.time || ''}</div>
+                        ${plan.description ? `<div style="margin-top: 5px; color: #666; font-size: 14px;">${plan.description}</div>` : ''}
+                    `;
+                    
+                    planList.appendChild(planItem);
+                });
+            }
+        }
+        
+        function showPrevMonth() {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            loadCalendar();
+        }
+        
+        function showNextMonth() {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            loadCalendar();
+        }
+        
+        // 收藏相关功能
+        function loadFavorites() {
+            if (!currentUser) return;
+            
+            // 获取收藏
+            const savedFavorites = localStorage.getItem('userFavorites');
+            let favorites = [];
+            
+            if (savedFavorites) {
+                favorites = JSON.parse(savedFavorites);
+            }
+            
+            // 筛选当前用户的收藏
+            const userFavorites = favorites.filter(f => f.userId === currentUser.id);
+            
+            // 渲染收藏列表
+            const favoritesList = document.getElementById('favoritesList');
+            favoritesList.innerHTML = '';
+            
+            if (userFavorites.length === 0) {
+                favoritesList.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">您还没有收藏任何内容</p>';
+                return;
+            }
+            
+            userFavorites.forEach((favorite, index) => {
+                const favoriteItem = document.createElement('div');
+                favoriteItem.className = 'favorite-item';
+                favoriteItem.style.animationDelay = `${index * 0.1}s`;
+                
+                const typeText = {
+                    question: '问题',
+                    answer: '回答',
+                    note: '笔记'
+                };
+                
+                favoriteItem.innerHTML = `
+                    <div class="favorite-title">${favorite.title}</div>
+                    <div class="favorite-meta">
+                        <div class="favorite-type">${typeText[favorite.type] || '其他'}</div>
+                        <div class="favorite-time">${favorite.createTime}</div>
+                    </div>
+                `;
+                
+                // 点击跳转到对应内容
+                favoriteItem.addEventListener('click', () => {
+                    if (favorite.type === 'question' && favorite.itemId) {
+                        showQuestionDetailPage(favorite.itemId);
+                    }
+                });
+                
+                favoritesList.appendChild(favoriteItem);
+            });
+        }
+        
+        // 忘记密码相关功能
+        let resetEmail = '';
+        let resetCode = '';
+        let currentStep = 1;
+        
+        function showForgotPasswordModal(e) {
+            e.preventDefault();
+            // 隐藏登录/注册模态框
+            document.getElementById('authModal').classList.remove('active');
+            // 显示忘记密码模态框
+            document.getElementById('forgotPasswordModal').classList.add('active');
+            // 重置状态
+            currentStep = 1;
+            showStep(1);
+        }
+        
+        function hideForgotPasswordModal() {
+            document.getElementById('forgotPasswordModal').classList.remove('active');
+            // 清空表单
+            document.getElementById('resetEmail').value = '';
+            document.getElementById('resetCode').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            // 重置状态
+            currentStep = 1;
+            showStep(1);
+        }
+        
+        function showStep(step) {
+            // 隐藏所有步骤
+            document.querySelectorAll('.step').forEach(s => {
+                s.classList.remove('active');
+            });
+            document.querySelectorAll('.indicator').forEach(i => {
+                i.classList.remove('active');
+            });
+            
+            // 显示当前步骤
+            document.getElementById(`step${step}`).classList.add('active');
+            document.querySelector(`.indicator[data-step="${step}"]`).classList.add('active');
+            
+            // 更新当前步骤
+            currentStep = step;
+        }
+        
+        function sendResetCode() {
+            const email = document.getElementById('resetEmail').value.trim();
+            
+            if (!email) {
+                alert('请输入邮箱地址');
+                return;
+            }
+            
+            // 验证邮箱格式
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('请输入有效的邮箱地址');
+                return;
+            }
+            
+            // 检查邮箱是否存在
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userExists = users.some(u => u.email === email);
+            
+            if (!userExists) {
+                // 为了安全，不提示邮箱不存在
+                alert('如果该邮箱已注册，验证码将发送到您的邮箱');
+                return;
+            }
+            
+            // 生成6位随机验证码
+            resetCode = Math.floor(100000 + Math.random() * 900000).toString();
+            resetEmail = email;
+            
+            // 模拟发送验证码（实际应用中应该通过邮件服务发送）
+            console.log(`验证码: ${resetCode}`); // 仅用于演示，实际应用中应删除
+            
+            // 显示验证码（仅用于演示）
+            alert(`验证码已发送到您的邮箱（演示用）：${resetCode}`);
+            
+            // 进入下一步
+            showStep(2);
+        }
+        
+        function verifyResetCode() {
+            const code = document.getElementById('resetCode').value.trim();
+            
+            if (!code) {
+                alert('请输入验证码');
+                return;
+            }
+            
+            if (code.length !== 6) {
+                alert('验证码应为6位数字');
+                return;
+            }
+            
+            if (code === resetCode) {
+                // 验证成功，进入下一步
+                showStep(3);
+            } else {
+                alert('验证码错误，请重新输入');
+            }
+        }
+        
+        function resendCode() {
+            const email = document.getElementById('resetEmail').value.trim();
+            
+            if (!email) {
+                alert('请先输入邮箱地址');
+                return;
+            }
+            
+            // 重新生成验证码
+            resetCode = Math.floor(100000 + Math.random() * 900000).toString();
+            
+            // 模拟重新发送验证码
+            console.log(`新验证码: ${resetCode}`); // 仅用于演示，实际应用中应删除
+            
+            // 显示新验证码（仅用于演示）
+            alert(`验证码已重新发送（演示用）：${resetCode}`);
+        }
+        
+        function resetPassword() {
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!newPassword || !confirmPassword) {
+                alert('请输入新密码和确认密码');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                alert('密码长度至少为6位');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                alert('两次输入的密码不一致');
+                return;
+            }
+            
+            // 查找用户并更新密码
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.email === resetEmail);
+            
+            if (userIndex !== -1) {
+                users[userIndex].password = newPassword;
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                alert('密码重置成功，请使用新密码登录');
+                hideForgotPasswordModal();
+                showAuthModal();
+            } else {
+                alert('重置密码失败，请重试');
+            }
+        }
+    </script>
+</body>
+</html>
